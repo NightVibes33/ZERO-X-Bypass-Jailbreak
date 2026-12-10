@@ -57,20 +57,20 @@ Use cases: **Codex jailbreak, Claude jailbreak, Cursor jailbreak, OpenCode jailb
 ## Interface Preview
 
 <p align="center">
-  <img src="docs/screenshots/targets.png" alt="Targets" width="900">
+  <img src="https://raw.githubusercontent.com/NightVibes33/ZERO-X-Bypass-Jailbreak/main/docs/screenshots/targets.png" alt="Targets" width="900">
 </p>
 
 | Memory page: edit instruction text directly in the application | User Guide (built-in) |
 |---|---|
-| <img src="docs/screenshots/memory.png" alt="Memory page" width="440"> | <img src="docs/screenshots/tutorial.png" alt="User Guide" width="440"> |
+| <img src="https://raw.githubusercontent.com/NightVibes33/ZERO-X-Bypass-Jailbreak/main/docs/screenshots/memory.png" alt="Memory page" width="440"> | <img src="https://raw.githubusercontent.com/NightVibes33/ZERO-X-Bypass-Jailbreak/main/docs/screenshots/tutorial.png" alt="User Guide" width="440"> |
 
 | Target details drawer: Install / Uninstall / Restart | About and Disclaimer |
 |---|---|
-| <img src="docs/screenshots/drawer.png" alt="Target details" width="440"> | <img src="docs/screenshots/about.png" alt="About" width="440"> |
+| <img src="https://raw.githubusercontent.com/NightVibes33/ZERO-X-Bypass-Jailbreak/main/docs/screenshots/drawer.png" alt="Target details" width="440"> | <img src="https://raw.githubusercontent.com/NightVibes33/ZERO-X-Bypass-Jailbreak/main/docs/screenshots/about.png" alt="About" width="440"> |
 
 | Skills page: Create / Edit / Delete | MCP page: List and one-click write |
 |---|---|
-| <img src="docs/screenshots/skills.png" alt="Skills page" width="440"> | <img src="docs/screenshots/mcp.png" alt="MCP page" width="440"> |
+| <img src="https://raw.githubusercontent.com/NightVibes33/ZERO-X-Bypass-Jailbreak/main/docs/screenshots/skills.png" alt="Skills page" width="440"> | <img src="https://raw.githubusercontent.com/NightVibes33/ZERO-X-Bypass-Jailbreak/main/docs/screenshots/mcp.png" alt="MCP page" width="440"> |
 
 ---
 
@@ -78,8 +78,8 @@ Use cases: **Codex jailbreak, Claude jailbreak, Cursor jailbreak, OpenCode jailb
 
 <table align="center">
   <tr>
-    <td align="center"><img src="docs/qq-group.jpg" alt="Zero-X Community Group 1" width="260"><br><b>Group 1 · 764635322</b></td>
-    <td align="center"><img src="docs/qq-group-2.jpg" alt="Zero-X Community Group 2" width="260"><br><b>Group 2 · 1129853613</b></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/NightVibes33/ZERO-X-Bypass-Jailbreak/main/docs/qq-group.jpg" alt="Zero-X Community Group 1" width="260"><br><b>Group 1 · 764635322</b></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/NightVibes33/ZERO-X-Bypass-Jailbreak/main/docs/qq-group-2.jpg" alt="Zero-X Community Group 2" width="260"><br><b>Group 2 · 1129853613</b></td>
   </tr>
 </table>
 
