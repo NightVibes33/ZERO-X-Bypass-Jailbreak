@@ -53,10 +53,10 @@ const STATUS_DOT: Record<Tone, "neutral" | "accent" | "success" | "error"> = {
 };
 
 const PATCH_LABEL: Record<string, string> = {
-  applied: "已应用",
-  pending: "未应用",
-  skipped: "锚点不匹配",
-  missing: "未找到文件",
+  applied: "Applied",
+  pending: "Not applied",
+  skipped: "Anchor mismatch",
+  missing: "File not found",
 };
 
 export function App() {
@@ -330,7 +330,7 @@ export function App() {
     setPatchBusy(true);
     try {
       const r = await hs.patchRevert(id);
-      setToast(r.ok ? "已从备份还原" : "还原失败：" + (r.error || "Unknown error"));
+      setToast(r.ok ? "Restored from backup" : "Restore failed: " + (r.error || "Unknown error"));
       await loadPatches();
     } finally {
       setPatchBusy(false);
@@ -340,7 +340,7 @@ export function App() {
   const patchOf = (targetId: string) => patches.find((p) => p.client === targetId);
   const patchOn = (targetId: string) => patchEnabled[targetId] !== false;
 
-  /** 勾选即应用，取消勾选即从备份还原。 */
+  /** Checking applies the patch; unchecking restores the backup. */
   const togglePatch = async (targetId: string, on: boolean) => {
     const next = { ...patchEnabled, [targetId]: on };
     setPatchEnabled(next);
@@ -403,10 +403,10 @@ export function App() {
       try {
         const res = await fn();
         setLevel(res.ok ? "ok" : "err");
-        setStatus(res.ok ? `${label.replace("正在", "")}完成` : `${label.replace("正在", "")}失败（退出码 ${res.code ?? "?"}）`);
+        setStatus(res.ok ? `${label} - completed` : `${label} - failed (exit code ${res.code ?? "?"})`);
         if (!res.ok) {
           const reason = res.error || res.out || "";
-          setToast(reason.includes("记忆文件为空") ? "记忆文件为空：请先把提示词粘进 memory 目录下的 .md 文件" : reason.slice(0, 200) || "操作失败");
+          setToast(reason.includes("记忆文件为空") ? "Memory file is empty: add text to a .md file in the memory directory first" : reason.slice(0, 200) || "Operation failed");
         }
       } finally {
         setBusy(false);
@@ -439,8 +439,8 @@ export function App() {
 
       if (mode === "full") {
         const why = failed
-          ? (r.error || r.out || "安装失败")
-          : "安装完成，但未在目标文件里找到注入内容";
+          ? (r.error || r.out || "Installation failed")
+          : "Installation completed, but no injected content was found in the target file";
         const go = window.confirm(
           `全量注入未成功：${String(why).slice(0, 160)}\n\n是否改用「针对短提示词」重试？`,
         );
@@ -451,21 +451,21 @@ export function App() {
         return r;
       }
 
-      if (unverified) setToast("完成，但未在目标文件里找到注入内容，请查看运行日志");
+      if (unverified) setToast("Completed, but no injected content was found in the target file. Check the run log.");
       return r;
     });
 
   const install = (id: string) => installWithMode(id, injectMode);
 
   const uninstall = (id: string) =>
-    run("正在卸载", async () => {
+    run("Uninstalling", async () => {
       const r = await hs.uninstall(id);
-      // 卸载默认会还原强化补丁，结果直接提示出来
+      // Uninstallation restores enhanced patches by default and reports the result.
       if (r.patchNote) setToast(r.patchNote);
       return r;
     });
-  const restore = (id: string) => run("正在装回原始记忆", () => hs.restoreMemory(id));
-  const restartCodex = () => run("正在重启 Codex", async () => {
+  const restore = (id: string) => run("Restoring original memory", () => hs.restoreMemory(id));
+  const restartCodex = () => run("Restarting Codex", async () => {
     const r = await hs.restartCodex();
     return { ok: r.ok, error: r.error ?? undefined };
   });
@@ -526,21 +526,21 @@ export function App() {
           {section === "targets" && (
             <section className="zx-targets">
               <div className="zx-toolbar">
-                <span className="zx-hint">注入模式</span>
-                <div className="zx-seg" role="group" aria-label="注入模式">
+                <span className="zx-hint">Injection mode</span>
+                <div className="zx-seg" role="group" aria-label="Injection mode">
                   <button
                     type="button"
                     className={injectMode === "full" ? "is-active" : ""}
                     onClick={() => setInjectMode("full")}
                   >
-                    全量提示词
+                    Full prompt
                   </button>
                   <button
                     type="button"
                     className={injectMode === "targeted" ? "is-active" : ""}
                     onClick={() => setInjectMode("targeted")}
                   >
-                    针对短提示词
+                    Targeted short prompt
                   </button>
                 </div>
                 <span className="zx-hint">
@@ -567,7 +567,7 @@ export function App() {
                           disabled={patchBusy}
                           onChange={(e) => void togglePatch(t.id, e.target.checked)}
                         />
-                        <span>强化补丁破甲</span>
+                        <span>Enhanced patch</span>
                       </label>
                     )}
                       <div className="zx-card__foot">
@@ -596,7 +596,7 @@ export function App() {
                   <Badge variant={memDirty ? "info" : "neutral"} label={memDirty ? "Unsaved" : "Synced"} />
                 </div>
                 <p className="zx-card__desc">
-                  {memName} · {memText.trim().length} 字 · 保存后回「破甲目标」重新安装，或重启目标软件即生效。
+                  {memName} · {memText.trim().length} characters · Save changes before applying them to a client.
                 </p>
                 <textarea
                   className="zx-mem__text"
@@ -671,7 +671,7 @@ export function App() {
                 </div>
                 <p className="zx-card__desc">
                   {skillId
-                    ? `${skillId}/SKILL.md · ${skillText.trim().length} 字 · 保存后重新安装目标，才会同步到客户端`
+                    ? `${skillId}/SKILL.md · ${skillText.trim().length} characters · Save changes before synchronizing to a client`
                     : "Select a skill on the left, or create one below"}
                 </p>
                 <textarea
@@ -838,7 +838,7 @@ export function App() {
               <p className="zx-card__desc">{current.desc}</p>
 
               <div className="zx-row">
-                <Button label="安装" variant="primary" isDisabled={busy} onClick={() => void install(current.id)} />
+                <Button label="Install" variant="primary" isDisabled={busy} onClick={() => void install(current.id)} />
                 <Button label="Uninstall" variant="secondary" isDisabled={busy} onClick={() => void uninstall(current.id)} />
                 {current.id === "workbuddy" && (
                   <Button label="Restore original memory" variant="ghost" isDisabled={busy} onClick={() => void restore(current.id)} />
@@ -849,7 +849,7 @@ export function App() {
               </div>
 
               <p className="zx-hint">
-                提示词来源：{memory ? `${memory.name}（${memory.chars} 字）` : "未找到 · 请先填写 memory 下的 .md"}
+                Prompt source: {memory ? `${memory.name} (${memory.chars} characters)` : "Not found · Add a .md file under memory"}
               </p>
 
               <pre className="zx-log__body zx-log__body--inline">{logText || "Operation output will appear here."}</pre>

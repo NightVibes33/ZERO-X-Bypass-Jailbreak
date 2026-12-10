@@ -1101,7 +1101,7 @@ function registerIpc() {
   });
 }
 
-// ---------- 窗口 ----------
+// ---------- Window ----------
 
 function createWindow() {
   win = new BrowserWindow({
@@ -1201,7 +1201,7 @@ async function captureAll(dir) {
     ["01-targets", null],
     // 记忆页顺带做一次写盘自检：读出来原样写回，内容不变但能验证 IPC 与文件权限
     ["02-memory", `(async () => {
-      const b = [...document.querySelectorAll('[role="tab"],[role="button"],button')].find(x=>((x.innerText||x.textContent||'').trim()==='记忆'));
+      const b = [...document.querySelectorAll('[role="tab"],[role="button"],button')].find(x=>((x.innerText||x.textContent||'').trim()==='Memory'));
       if (!b) return 'no-tab';
       b.click();
       await new Promise((r) => setTimeout(r, 1200));
@@ -1209,9 +1209,9 @@ async function captureAll(dir) {
       const w = await window.hs.writeMemory(f.name, f.text);
       return 'memory-open|' + (w.ok ? 'write-ok|' + w.chars : 'write-fail|' + w.error);
     })()`],
-    ["03-about", clickText("关于")],
+    ["03-about", clickText("About")],
     ["06-skills", `(async () => {
-      const b = [...document.querySelectorAll('[role="tab"],button')].find(x=>((x.innerText||'').trim()==='技能'));
+      const b = [...document.querySelectorAll('[role="tab"],button')].find(x=>((x.innerText||'').trim()==='Skills'));
       if (!b) return 'no-tab';
       b.click();
       await new Promise((r) => setTimeout(r, 1200));
@@ -1222,7 +1222,7 @@ async function captureAll(dir) {
       if (!b) return 'no-tab';
       b.click();
       await new Promise((r) => setTimeout(r, 1500));
-      return document.body.innerText.includes('MCP 服务器') ? 'mcp-open' : 'mcp-not-rendered';
+      return document.body.innerText.includes('MCP servers') ? 'mcp-open' : 'mcp-not-rendered';
     })()`],
     // 技能页顺带做一次增删自检：新建 → 写正文 → 删除，全程落在用户技能目录
     ["08-skill-crud", `(async () => {
@@ -1234,16 +1234,16 @@ async function captureAll(dir) {
     })()`],
     ["04-tutorial", `(async () => {
       const click = (t) => { const b=[...document.querySelectorAll('[role="tab"],[role="button"],button')].find(x=>((x.innerText||x.textContent||'').trim()===t)); if(b){b.click();return true} return false };
-      click('关于');
+      click('About');
       await new Promise((r) => setTimeout(r, 700));
-      if (!click('使用教程')) return 'no-tutorial-button';
+      if (!click('User guide')) return 'no-tutorial-button';
       return 'tutorial-open';
     })()`],
     ["05-drawer", `(async () => {
       const click = (t) => { const b=[...document.querySelectorAll('[role="tab"],button')].find(x=>((x.innerText||'').trim()===t)); if(b){b.click();return true} return false };
-      click('破甲目标');
+      click('Targets');
       await new Promise((r) => setTimeout(r, 700));
-      const b = [...document.querySelectorAll('button')].find(x=>/^(管理|安装)$/.test((x.innerText||'').trim()));
+      const b = [...document.querySelectorAll('button')].find(x=>/^(Manage|Install)$/.test((x.innerText||'').trim()));
       if (!b) return 'no-button';
       b.click();
       return 'drawer-open';
@@ -1429,9 +1429,9 @@ function setupTray() {
     tray.setToolTip(APP_NAME);
     tray.setContextMenu(
       Menu.buildFromTemplate([
-        { label: "打开主面板", click: () => showWindow() },
+        { label: "Open main panel", click: () => showWindow() },
         { type: "separator" },
-        { label: "退出程序", click: () => app.quit() },
+        { label: "Exit application", click: () => app.quit() },
       ]),
     );
     tray.on("click", () => showWindow());

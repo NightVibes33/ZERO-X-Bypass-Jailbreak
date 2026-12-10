@@ -209,17 +209,17 @@ ZERO-X
 规则只有一条：**`memory/` 目录下，除 `README.md` 外，第一个非空的 `.md` 文件就是安装用的指令源**（按文件名排序）。
 
 - 文件为空 → 安装按钮直接报错「记忆文件为空」，不写入任何内容。
-- 「记忆」页编辑的就是这一份；保存时会清洗文件名（剔除 `\ / : * ? " < > |` 与换行），并禁止把 `README.md` 当指令文件。
+- The Memory page edits this file; saving sanitizes the filename (removing `\ / : * ? " < > |` and line breaks) and prevents `README.md` from being used as an instruction file.
 - 保存后在「破甲目标」重新安装一次，或重启目标软件，改动才生效。
-- 开发目录里的 `memory/` 会在打包时复制到 `resources/memory/`；**安装包内的这份是快照**，想改已安装的版本，要么在程序的「记忆」页改，要么重新打包。
+- The development `memory/` directory is copied into `resources/memory/` during packaging. **The packaged copy is a snapshot**; edit the installed copy on the Memory page or repackage the application.
 - Uninstallation does not modify any files in `memory/`.
 - **针对注入（备用）**：默认用全量；全量失败、回读不到内容，或目标有字符上限时才切到「针对短提示词」——切换由安装后的弹窗询问，不自动执行。读取顺序：`memory/针对/<目标 id>.md`（已有 `workbuddy.md` 9,744 字、`doubao.md` 11,740 字符）→ `memory/针对/默认.md`（9,787 字）→ 随包 `zerox-core`。WorkBuddy（1 万）与豆包（1.2 万）选全量会失败，届时按弹窗选择即可。
 
 ### Skills (Skills Page)
 
-- 技能存放在 `%APPDATA%\zerox-free\skills`，首次启动时由随包技能复制而来，之后以这里为准。
-- 「技能」页可新建、编辑、删除；保存后重新安装目标，才会同步到客户端。
-- 安装时，Codex / ZCode / Claude / OpenCode / DSH 会用这个目录作为技能源；Cursor、豆包没有技能机制。
+- Skills are stored in `%APPDATA%\zerox-free\skills`, copied from the bundled skills at first launch; subsequent changes use this location.
+- The Skills page supports creating, editing, and deleting skills; synchronization occurs when the target is installed again.
+- Codex / ZCode / Claude / OpenCode / DSH use this directory as their skill source during installation; Cursor and Doubao do not have a skill mechanism.
 
 ### MCP (MCP Page)
 
@@ -452,7 +452,7 @@ Common parameters:
 | Cannot find the window | Closing sends it to the tray, or single-instance behavior merged the new window | Click the tray icon or select Open Main Panel from the tray menu |
 | Chinese log text is garbled | System code page does not match UTF-8 | The application automatically falls back from UTF-8 to GBK; include the log in feedback if the problem persists |
 | 界面显示已安装但实际没生效 | 状态记录与实际配置不一致 | 卸载后重装；状态文件位于 `<CodexHome>/fj_desktop_state.json` |
-| SmartScreen 拦截 | 安装包未签名 | 「更多信息 → 仍要运行」 |
+| SmartScreen warning | Installer is unsigned | Review the warning and verify the publisher and file integrity before running |
 
 Recommended log investigation order: Run Log at the bottom of the interface → scripts under `release/win-unpacked/resources/` → backup files in the target application's own configuration directory (`*.bak`, `*.backup-*`).
 

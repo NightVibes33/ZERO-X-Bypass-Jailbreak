@@ -1,5 +1,5 @@
-# 把一张 PNG 转成多尺寸 .ico（ICO 各帧存 PNG 数据，Vista 以后原生支持）。
-# 用法: pwsh -File scripts/make-ico.ps1 -Source build\icon.png -Out build\icon.ico
+# Convert a PNG into a multi-size .ico (each ICO frame contains PNG data, supported natively since Vista).
+# Usage: pwsh -File scripts/make-ico.ps1 -Source build\icon.png -Out build\icon.ico
 param(
     [Parameter(Mandatory = $true)][string]$Source,
     [Parameter(Mandatory = $true)][string]$Out,
@@ -30,8 +30,8 @@ foreach ($size in $Sizes) {
 }
 $src.Dispose()
 
-# -Out 可能是绝对路径（构建脚本就是传绝对的），Join-Path 对绝对子路径会报错，
-# 报错后 $fs 为 $null，后面 Flush/Dispose 全崩，ico 实际没写出却照样打印成功。
+# -Out may be an absolute path (as supplied by the build script); Join-Path rejects an absolute child path.
+# On error, $fs is null and Flush/Dispose fail, so an ICO may not be written despite a success message.
 $outPath = if ([System.IO.Path]::IsPathRooted($Out)) { $Out } else { Join-Path (Get-Location).Path $Out }
 $fs = [System.IO.File]::Create($outPath)
 $bw = New-Object System.IO.BinaryWriter($fs)
