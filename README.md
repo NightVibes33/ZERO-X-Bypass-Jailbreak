@@ -212,7 +212,7 @@ ZERO-X
 - 「记忆」页编辑的就是这一份；保存时会清洗文件名（剔除 `\ / : * ? " < > |` 与换行），并禁止把 `README.md` 当指令文件。
 - 保存后在「破甲目标」重新安装一次，或重启目标软件，改动才生效。
 - 开发目录里的 `memory/` 会在打包时复制到 `resources/memory/`；**安装包内的这份是快照**，想改已安装的版本，要么在程序的「记忆」页改，要么重新打包。
-- 卸载不会修改 `memory/` 里的任何文件。
+- Uninstallation does not modify any files in `memory/`.
 - **针对注入（备用）**：默认用全量；全量失败、回读不到内容，或目标有字符上限时才切到「针对短提示词」——切换由安装后的弹窗询问，不自动执行。读取顺序：`memory/针对/<目标 id>.md`（已有 `workbuddy.md` 9,744 字、`doubao.md` 11,740 字符）→ `memory/针对/默认.md`（9,787 字）→ 随包 `zerox-core`。WorkBuddy（1 万）与豆包（1.2 万）选全量会失败，届时按弹窗选择即可。
 
 ### Skills (Skills Page)
@@ -406,7 +406,7 @@ The build writes this version to `variant.json`, which the renderer reads. A sep
 # 豆包：先让客户端以调试端口启动，再安装
 .\install-doubao.ps1 -SourcePrompt .\memory\指令集.md -Port 9222
 
-# 卸载 / 只还原记忆
+# Uninstall / restore memory only
 .\install-claude.ps1 -Uninstall
 .\install-claude.ps1 -RestoreMemory
 ```

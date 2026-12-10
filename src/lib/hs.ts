@@ -1,4 +1,4 @@
-/** preload 暴露的 IPC 接口的类型包装。 */
+/** Type wrapper for the IPC interface exposed by preload. */
 
 export type InstalledMap = Record<string, string | boolean>;
 
@@ -9,34 +9,34 @@ export type InstallResult = {
   timedOut: boolean;
   installed: InstalledMap;
   error?: string;
-  /** 回读校验结果：true=在目标文件里找到了注入内容；false=没找到；null=该目标无法校验 */
+  /** Read-back verification: true = injected content found in target file; false = not found; null = target cannot be verified. */
   verified?: boolean | null;
   verify?: { checked: boolean; found: boolean | null; files?: string[]; note?: string };
-  /** 本次注入实际使用的指令文件（全量或针对）。 */
+  /** Instruction file actually used for this injection (full or targeted). */
   promptName?: string;
-  /** 卸载时是否还原了强化补丁（附说明）。 */
+  /** Whether the enhanced patch was restored during uninstallation (with details). */
   patchNote?: string;
   mode?: "full" | "targeted";
 };
 
 export type InjectMode = "full" | "targeted";
 
-/** 重启 Codex：out 是 PowerShell 的原样输出，失败时 error 里带可读原因。 */
+/** Restart Codex: out contains raw PowerShell output; error contains a readable failure reason. */
 export type RestartResult = { ok: boolean; code?: number; out?: string; error?: string };
 
-/** memory/ 下正在使用的提示词文件；null = 用户还没填内容。 */
+/** Active prompt file under memory/; null = the user has not supplied content. */
 export type MemoryPrompt = { path: string; name: string; chars: number } | null;
 
-/** 「记忆」页编辑的指令文件正文。exists=false 表示还没落盘。 */
+/** Instruction text edited on the Memory page. exists=false means it has not been written to disk. */
 export type MemoryFile = { name: string; path: string; text: string; exists: boolean };
 
-/** 保存指令正文的结果。 */
+/** Result of saving instruction text. */
 export type MemorySaveResult = { ok: boolean; name?: string; chars?: number; error?: string };
 
-/** 技能库里的一个 SKILL.md。desc 取头部 description 的前 240 字。 */
+/** A SKILL.md in the skill library. desc contains the first 240 characters of the header description. */
 export type SkillItem = { id: string; name: string; desc: string; chars: number };
 
-/** 某客户端 skills 目录的同步情况。 */
+/** Synchronization status of a client's skills directory. */
 export type SkillTargetState = { dir: string; count: number };
 
 export type SkillList = {
@@ -49,7 +49,7 @@ export type SkillFile = { ok: boolean; id?: string; path?: string; text?: string
 export type SkillSaveResult = { ok: boolean; id?: string; chars?: number; error?: string };
 export type SkillCreateResult = { ok: boolean; id?: string; path?: string; error?: string };
 
-/** MCP 注册表里的一项。args/env 原样写进客户端配置。 */
+/** An MCP registry entry. args/env are written to client configuration unchanged. */
 export type McpServer = {
   id: string;
   name: string;
@@ -73,7 +73,7 @@ export type McpApplyResult = {
   error?: string;
 };
 
-/** 深度补丁条目：客户端打包文件里的等长替换。 */
+/** Deep patch entry: equal-length replacement in a client's packaged file. */
 export type PatchState = "applied" | "pending" | "skipped" | "missing";
 
 export type PatchItem = {
@@ -86,7 +86,7 @@ export type PatchItem = {
   fromTotal?: number;
   toTotal?: number;
   backup?: boolean;
-  /** 客户端进程是否正在运行（运行中无法写入其 asar）。 */
+  /** Whether the client process is running (its asar cannot be written while running). */
   running?: boolean;
   error?: string;
   anchors: { from: string; to: string }[];
@@ -130,7 +130,7 @@ export type HsApi = {
   patchRevert(id: string): Promise<PatchActionResult>;
   install(targetId: string, mode?: InjectMode): Promise<InstallResult>;
   uninstall(targetId: string): Promise<InstallResult>;
-  /** 装回原始记忆（仅 WorkBuddy）：还原安装前的记忆档案，保留技能库。 */
+  /** Restore original memory (WorkBuddy only): restore the pre-installation memory archive and retain the skill library. */
   restoreMemory(targetId: string): Promise<InstallResult>;
   restartCodex(): Promise<RestartResult>;
   openQQ(url: string): Promise<{ ok: boolean }>;

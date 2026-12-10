@@ -1,7 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// 渲染进程用相对基址：打包后 Electron 以 file:// 加载 dist/index.html。
+// The renderer uses a relative base path: packaged Electron loads dist/index.html via file://.
 export default defineConfig({
   base: "./",
   plugins: [react()],

@@ -1,4 +1,4 @@
-/* ZERO-X破甲 · 新界面样式（独立实现） */
+/* ZERO-X Bypass · New interface styles (standalone implementation) */
 
 :root {
   color-scheme: dark;
@@ -39,12 +39,12 @@ body {
   padding: 10px 16px;
   border-bottom: 1px solid #22262c;
   flex-shrink: 0;
-  /* 无边框窗口：整条顶栏即拖拽区 */
+  /* Frameless window: the entire title bar is draggable */
   -webkit-app-region: drag;
   user-select: none;
 }
 
-/* 顶栏里的可点击元素要显式退出拖拽区，否则点不动 */
+/* Clickable title bar elements must explicitly opt out of the drag region. */
 .zx-top button,
 .zx-top a,
 .zx-top [role="tab"],
@@ -392,7 +392,7 @@ body {
   z-index: 80;
 }
 
-/* ---------- 技能 / MCP ---------- */
+/* ---------- Skills / MCP ---------- */
 
 .zx-resource {
   display: flex;
@@ -537,7 +537,7 @@ body {
   padding: 2px 10px;
 }
 
-/* ---------- 强化补丁勾选框 ---------- */
+/* ---------- Enhanced patch checkbox ---------- */
 
 .zx-check {
   display: flex;
@@ -552,7 +552,7 @@ body {
   accent-color: #e0a83a;
 }
 
-/* ---------- 深度补丁 ---------- */
+/* ---------- Deep patch ---------- */
 
 .zx-patch {
   display: flex;

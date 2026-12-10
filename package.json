@@ -2,7 +2,7 @@
   "name": "zerox-free",
   "version": "4.5.7",
   "private": true,
-  "description": "ZERO-X破甲 · 桌面版",
+  "description": "ZERO-X Bypass · Desktop Edition",
   "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite",
