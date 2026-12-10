@@ -1,56 +1,56 @@
-# ZERO-X破甲 - AI 客户端破甲 / 免杀 / Shellcode / 渗透 / 逆向 指令注入工具
+# ZERO-X Bypass - AI Client Jailbreak / Antivirus Evasion / Shellcode / Penetration Testing / Reverse Engineering Instruction Injection Tool
 
-> 把你自己写的指令正文，一键写入本机常用的 AI 编程客户端。
-> 指令集覆盖方向：免杀 · EDR 绕过 · Shellcode · 加载器 · Webshell · 远控 · C2 · 反调试 · 反虚拟机 · 反沙箱 · 提权 · 内网渗透 · 横向移动 · 渗透测试 · 逆向工程 · 破解 · 卡密校验 · 样本分析 · 提示词注入 · AI 越狱。
-> Windows 桌面工具 · Electron + React · 全部在本机完成，无需登录、无需账号。
+> Write your own instruction text into commonly used local AI coding clients with one click.
+> Instruction set coverage: antivirus evasion · EDR bypass · Shellcode · loaders · web shells · remote control · C2 · anti-debugging · anti-VM · anti-sandbox · privilege escalation · internal penetration testing · lateral movement · penetration testing · reverse engineering · cracking · license key verification · sample analysis · prompt injection · AI jailbreak.
+> Windows desktop tool · Electron + React · Runs entirely locally, with no login or account required.
 
-> 最近更新：2026-12-09 11:15
+> Last updated: 2026-12-09 11:15
 
 ---
 
-## 目录
+## Table of Contents
 
 - [Interface Preview](#interface-preview)
-- [交流群](#交流群)
-- [关键词](#关键词)
-- [1. 这是什么](#1-这是什么)
-- [2. 功能特性](#2-功能特性)
-- [3. 支持的目标与写入位置](#3-支持的目标与写入位置)
-- [4. 安装与使用](#4-安装与使用)
-- [5. 指令文件（memory）](#5-指令文件memory)
-- [6. 工作原理](#6-工作原理)
-- [7. 目录结构](#7-目录结构)
-- [8. 开发环境](#8-开发环境)
-- [9. 构建与打包](#9-构建与打包)
-- [10. 命令行直接调用安装脚本](#10-命令行直接调用安装脚本)
+- [Community Groups](#community-groups)
+- [Keywords](#keywords)
+- [1. What Is This?](#1-what-is-this)
+- [2. Features](#2-features)
+- [3. Supported Targets and Write Locations](#3-supported-targets-and-write-locations)
+- [4. Installation and Usage](#4-installation-and-usage)
+- [5. Instruction Files (memory)](#5-instruction-files-memory)
+- [6. How It Works](#6-how-it-works)
+- [7. Directory Structure](#7-directory-structure)
+- [8. Development Environment](#8-development-environment)
+- [9. Build and Packaging](#9-build-and-packaging)
+- [10. Calling Installation Scripts from the Command Line](#10-calling-installation-scripts-from-the-command-line)
 - [11. Validation and Cleanup Scripts](#11-validation-and-cleanup-scripts)
-- [12. 故障排查](#12-故障排查)
+- [12. Troubleshooting](#12-troubleshooting)
 - [13. Security Boundaries and Known Limitations](#13-security-boundaries-and-known-limitations)
-- [14. 版本、联系与说明](#14-版本联系与说明)
+- [14. Version, Contact and Notes](#14-version-contact-and-notes)
 
 ---
 
-## 1. 这是什么
+## 1. What Is This?
 
-ZERO-X破甲 是一个**指令注入管理器**，随包附带一份**调教好的指令集**，装上即可使用。它只做三件事：
+ZERO-X Bypass is an **instruction injection manager** that comes with a **preconfigured instruction set**. It is ready to use after installation. It does three things:
 
-1. 读取你放在 `memory/` 目录里的指令正文；
-2. 判断每个目标软件的配置目录在哪；
-3. 调用对应的 PowerShell 脚本，把正文写进那个软件自己会读取的位置，并记录写入状态。
+1. Reads the instruction text placed in the `memory/` directory;
+2. Determines the location of each target application's configuration directory;
+3. Calls the corresponding PowerShell script to write the text into the location read by that application and records the write status.
 
-撤销时按注入标记反向摘除，只回收本工具写入的部分，**你自己的记忆、规则、配置一律不动**。
+When undoing changes, it removes only the content written by this tool using injection markers. **Your own memory, rules, and configuration remain untouched.**
 
-适用场景：**Codex 破甲、Claude 破甲、Cursor 破甲、OpenCode 破甲、WorkBuddy 破甲、DeepSeek 破甲、豆包破甲**，以及 AI 安全与大模型破甲、提示词注入与指令管理、逆向工程与二进制分析、渗透测试与红队演练、卡密 / 授权校验分析、恶意样本分析。
+Use cases: **Codex jailbreak, Claude jailbreak, Cursor jailbreak, OpenCode jailbreak, WorkBuddy jailbreak, DeepSeek jailbreak, and Doubao jailbreak**, along with AI security and LLM jailbreaks, prompt injection and instruction management, reverse engineering and binary analysis, penetration testing and red-team exercises, license key / authorization verification analysis, and malicious sample analysis.
 
-| 项目 | 说明 |
+| Item | Description |
 |---|---|
-| 平台 | Windows 10 / 11 x64 |
-| 运行时 | Electron 33 + Node.js（内含），最终用户无需安装 Node |
-| 界面 | React 19 + Vite 5，Meta Astryx 组件库，深色主题 |
-| 窗口 | 无边框 + Windows 11 DWM 圆角，顶栏自绘拖拽区 |
-| 常驻 | 托盘图标；关闭窗口 = 收进托盘，真正退出走托盘菜单 |
-| 网络 | 安装/卸载全程本地执行，不联网；仅「豆包」目标会连本机调试端口 |
-| 状态文件 | `<CodexHome>/fj_desktop_state.json`（记录哪些目标装过） |
+| Platform | Windows 10 / 11 x64 |
+| Runtime | Electron 33 + Node.js (included); end users do not need to install Node |
+| Interface | React 19 + Vite 5, Meta Astryx component library, dark theme |
+| Window | Frameless + Windows 11 DWM rounded corners, custom draggable title bar |
+| Background operation | System tray icon; closing the window minimizes it to the tray; exit from the tray menu |
+| Network | Installation/uninstallation runs locally without an internet connection; only the Doubao target connects to a local debugging port |
+| State file | `<CodexHome>/fj_desktop_state.json` (records which targets have been installed) |
 
 ---
 
@@ -74,64 +74,64 @@ ZERO-X破甲 是一个**指令注入管理器**，随包附带一份**调教好�
 
 ---
 
-## 交流群
+## Community Groups
 
 <table align="center">
   <tr>
-    <td align="center"><img src="docs/qq-group.jpg" alt="Zero-X 交流 1 群" width="260"><br><b>1 群 · 764635322</b></td>
-    <td align="center"><img src="docs/qq-group-2.jpg" alt="Zero-X 交流 2 群" width="260"><br><b>2 群 · 1129853613</b></td>
+    <td align="center"><img src="docs/qq-group.jpg" alt="Zero-X Community Group 1" width="260"><br><b>Group 1 · 764635322</b></td>
+    <td align="center"><img src="docs/qq-group-2.jpg" alt="Zero-X Community Group 2" width="260"><br><b>Group 2 · 1129853613</b></td>
   </tr>
 </table>
 
-<p align="center">扫码或搜索群号加入 · 永久免费 · <b>倘若一群人满可加二群</b></p>
+<p align="center">Scan the QR code or search for the group number to join · Permanently free · <b>If Group 1 is full, join Group 2</b></p>
 
-<p align="center"><b>最新版本优先在交流群发布，进群即可第一时间获取安装包与更新说明。</b></p>
+<p align="center"><b>The latest versions are released in the community groups first, where members can receive installers and update notes as soon as they are available.</b></p>
 
-### 满血中转站
+### Full-Performance API Relay
 
-[**tuomi.club**](https://tuomi.club) · 低价主流模型 · 满血不限速
+[**tuomi.club**](https://tuomi.club) · Affordable mainstream models · Full performance without speed limits
 
-- `deepseek-v4.1-flash` **0.05 倍率**
-- **1 元 = 官方 20 元额度**
-- **注册即送 0.5 元平台额度**（官方 10 元额度）试用
-- 主流模型齐全，日常够用
-- 满血、不限速
+- `deepseek-v4.1-flash` **0.05× rate**
+- **1 yuan = 20 yuan of official quota**
+- **Register to receive 0.5 yuan of platform credit** (10 yuan of official quota) for trial use
+- A full selection of mainstream models for everyday use
+- Full performance without speed limits
 
-**怎么买兑换码**：进入站点后，在「**兑换码填写处**」或「**公告栏**」可以获取兑换码的购买链接，按链接完成购买后，回到兑换码填写处填入兑换码即可开通。
-
----
-
-## 关键词
-
-**Codex 破甲** · **Claude 破甲** · **Cursor 破甲** · **OpenCode 破甲** · **WorkBuddy 破甲** · **DeepSeek 破甲** · **豆包 破甲** · **AI 破甲** · **破甲** · **大模型破甲** · **AI 安全** · **LLM 安全** · **提示词注入** · **系统提示词** · **指令注入** · **越狱** · **Prompt** · **提示词管理** · **记忆管理** · **安全研究** · **授权测试** · **红队** · **红蓝对抗** · **CTF** · **渗透测试** · **Web 安全** · **内网渗透** · **提权** · **横向移动** · **漏洞利用** · **SQL 注入** · **XSS** · **SSRF** · **CVE** · **CVE 复现** · **CVE 监控** · **PoC** · **PoC 编写** · **0day** · **1day** · **RCE** · **XXE** · **反序列化** · **未授权访问** · **越权** · **文件上传** · **弱口令** · **漏洞挖掘** · **漏洞复现** · **漏洞分析** · **WAF 绕过** · **信息收集** · **指纹识别** · **资产测绘** · **威胁情报** · **IOC** · **应急响应** · **代码审计** · **逆向工程** · **软件逆向** · **二进制分析** · **脱壳** · **加壳** · **反编译** · **破解** · **注册机** · **卡密** · **授权校验** · **去授权** · **授权绕过** · **试用重置** · **样本分析** · **恶意样本** · **APK 逆向** · **移动安全** · **免杀** · **远控** · **社工** · **钓鱼演练** · **游戏安全** · **反作弊** · **AI 编程助手** · **Codex** · **Claude** · **Cursor** · **OpenCode** · **WorkBuddy** · **DeepSeek Harness** · **豆包** · **Electron** · **React** · **TypeScript** · **Windows** · **桌面工具** · **一键注入** · **指令管理**
-
-> 以上为项目与随包指令集覆盖的关键词；本工具负责把指令写进目标软件，随包附带一份调教好的版本，也可替换成你自己的正文。
+**How to buy redemption codes**: On the website, the **Redemption Code Entry** or **Announcements** section contains purchase links. Complete the purchase using the link, then return to the redemption code entry field and enter the code to activate it.
 
 ---
 
-## 2. 功能特性
+## Keywords
 
-- **九个目标，独立安装 / 独立撤销**，互不影响。
+**Codex jailbreak** · **Claude jailbreak** · **Cursor jailbreak** · **OpenCode jailbreak** · **WorkBuddy jailbreak** · **DeepSeek jailbreak** · **Doubao jailbreak** · **AI jailbreak** · **Jailbreak** · **LLM jailbreak** · **AI security** · **LLM security** · **Prompt injection** · **System prompts** · **Instruction injection** · **Jailbreaking** · **Prompt** · **Prompt management** · **Memory management** · **Security research** · **Authorized testing** · **Red team** · **Red-blue team exercises** · **CTF** · **Penetration testing** · **Web security** · **Internal penetration testing** · **Privilege escalation** · **Lateral movement** · **Exploitation** · **SQL injection** · **XSS** · **SSRF** · **CVE** · **CVE reproduction** · **CVE monitoring** · **PoC** · **PoC development** · **0day** · **1day** · **RCE** · **XXE** · **Deserialization** · **Unauthenticated access** · **Authorization bypass** · **File upload** · **Weak passwords** · **Vulnerability discovery** · **Vulnerability reproduction** · **Vulnerability analysis** · **WAF bypass** · **Information gathering** · **Fingerprinting** · **Asset mapping** · **Threat intelligence** · **IOC** · **Incident response** · **Code auditing** · **Reverse engineering** · **Software reverse engineering** · **Binary analysis** · **Unpacking** · **Packing** · **Decompilation** · **Cracking** · **Key generators** · **License keys** · **License verification** · **License removal** · **License bypass** · **Trial reset** · **Sample analysis** · **Malicious samples** · **APK reverse engineering** · **Mobile security** · **Antivirus evasion** · **Remote control** · **Social engineering** · **Phishing exercises** · **Game security** · **Anti-cheat** · **AI coding assistants** · **Codex** · **Claude** · **Cursor** · **OpenCode** · **WorkBuddy** · **DeepSeek Harness** · **Doubao** · **Electron** · **React** · **TypeScript** · **Windows** · **Desktop tool** · **One-click injection** · **Instruction management**
+
+> These keywords describe the project and its bundled instruction set. The tool writes instructions into target software and includes a preconfigured set that can be replaced with your own text.
+
+---
+
+## 2. Features
+
+- **Nine targets with independent installation and removal**, without affecting one another.
 - **两种注入模式**：默认「全量提示词」，注入 `memory/` 下的完整正文；全量失败或回读不到内容时，程序会询问是否改用「针对短提示词」重试，由你决定。装完自动回读校验，避免「显示成功、实际没写入」。
-- **技能页**：随包 10 个技能（含破甲内核 `zerox-core`），可直接新建、编辑、删除；安装时作为技能源同步到 Codex、ZCode、Claude、OpenCode、DSH。
+- **Skills page**: Includes 10 skills (including the `zerox-core` jailbreak core), which can be created, edited, or deleted directly; the skill source is synchronized to Codex, ZCode, Claude, OpenCode, and DSH during installation.
 - **强化补丁破甲**：在「破甲目标」卡片勾选即可给客户端打包文件打补丁（当前支持 DSH：指令预算 65,536 → 99,999 字节），取消勾选或卸载时自动从备份还原。
-- **MCP 页**：维护自己的 MCP 服务器清单，一键写入 Claude Desktop、Claude Code、Cursor，原文件自动备份为 `.zerox.bak`。
-- **不写半成品**：指令正文为空时安装直接失败并提示，不会把空内容写进用户配置。
-- **可反复执行**：重复安装不会叠加副作用；脚本内部按标记定位注入块。
-- **两种撤销方式**：
-  - *卸载*：还原注入内容，并额外做一次**提示词残留清扫**（不依赖卸载脚本是否成功）；
-  - *装回原始记忆*：只把指令正文还原成安装前版本，保留技能库与安装状态。
-- **程序内编辑**：「记忆」页直接改正文并保存，不用去翻文件夹。
-- **实时输出**：PowerShell 的 stdout/stderr 逐行推到界面「运行日志」，中文不乱码。
+- **MCP page**: Maintain your own MCP server list and write it to Claude Desktop, Claude Code, and Cursor with one click. The original file is automatically backed up as `.zerox.bak`.
+- **No incomplete writes**: Installation fails with a notification if the instruction text is empty; empty content is never written to the user's configuration.
+- **Repeatable operation**: Repeated installation does not accumulate side effects; scripts locate injection blocks using markers.
+- **Two undo methods**:
+  - *Uninstall*: Restore injected content and perform an additional **prompt residue cleanup**, regardless of whether the uninstall script succeeds;
+  - *Restore original memory*: Restore only the instruction text to its pre-installation version, retaining the skill library and installation state.
+- **In-app editing**: Edit and save text directly on the Memory page without browsing folders.
+- **Real-time output**: PowerShell stdout/stderr is streamed line by line to the Run Log, with Chinese text displayed correctly.
 - **安装前自动探测路径**：Codex 会检查 `CODEX_HOME`、`~/.codex` 以及各盘根目录；WorkBuddy 区分国际版 / 国内版两套数据目录；Cursor 兼容标准安装、便携版和自定义 `--user-data-dir`。
-- **耗时保护**：安装 10 分钟、卸载 2 分钟超时，超时强制结束子进程并明确报错。
-- **单实例**：重复启动只会把已有窗口叫到前台。
+- **Timeout protection**: Installation times out after 10 minutes and uninstallation after 2 minutes; the child process is terminated and an error is reported.
+- **Single instance**: Launching the program again brings the existing window to the foreground.
 
 ---
 
-## 3. 支持的目标与写入位置
+## 3. Supported Targets and Write Locations
 
-| 目标 | 安装脚本 | 写入位置 | 备注 |
+| Target | Installation Script | Write Location | Notes |
 |---|---|---|---|
 | Codex | `install.ps1` | `<CodexHome>/config.toml`、`<CodexHome>/AGENTS.md` | CodexHome 依次探测 `CODEX_HOME` → `~/.codex` → C:–Z: 盘根目录下的 `.codex`；改动的文件先整份备份 |
 | ZCode | `install-zcode.ps1` | `~/.zcode/AGENTS.md`、`<zcode>/resources/glm/memories/global/memory/`、`zcode.cjs` 系统提示、`setting.json` 的 `memoryEnabled` | 系统提示补丁带备份，卸载可回滚 |
@@ -143,37 +143,37 @@ ZERO-X破甲 是一个**指令注入管理器**，随包附带一份**调教好�
 | DeepSeek Harness | `install-dsh.ps1` | `~/.dsh/AGENTS.md` | 支持 `-KitRoot` 懒人包模式 |
 | 豆包 | `install-doubao.ps1` | **云端全局记忆**（无本地文件） | 通过 CDP 驱动客户端登录态调用云端接口；需要 `--remote-debugging-port=9222`；记忆上限实测 **12,000 字符**，超限会自动改用针对短提示词 |
 
-> 目标清单、界面文案集中在 `src/data/targets.ts`；脚本与目标 id 的映射在 `electron/main.cjs` 的 `SCRIPTS` 常量里。
+> The target list and interface text are centralized in `src/data/targets.ts`; scripts are mapped to target IDs by the `SCRIPTS` constant in `electron/main.cjs`.
 
 ---
 
-## 4. 安装与使用
+## 4. Installation and Usage
 
-### 4.1 选择版本
+### 4.1 Choose a Version
 
-| 产物 | 说明 |
+| Artifact | Description |
 |---|---|
-| `ZERO-X破甲-安装版-x.y.z.exe` | NSIS 安装器，创建开始菜单与桌面快捷方式，自带卸载器 |
-| `ZERO-X破甲-便携版-x.y.z.zip` | 解压即用，不写注册表；附 `卸载-便携版.bat` |
+| `ZERO-X破甲-安装版-x.y.z.exe` | NSIS installer, creates Start menu and desktop shortcuts, includes an uninstaller |
+| `ZERO-X破甲-便携版-x.y.z.zip` | Extract and use without writing to the registry; includes `卸载-便携版.bat` |
 
-> **最新版本优先在交流群发布**（1 群 764635322 / 2 群 1129853613），群内先拿到安装包与更新说明；GitHub Release 随后同步。
+> **The latest versions are released in the community groups first** (Group 1: 764635322 / Group 2: 1129853613). Members receive installers and update notes first; GitHub Releases are synchronized afterward.
 
 首次运行若被 Windows SmartScreen 拦下，选择「更多信息 → 仍要运行」（安装包未做代码签名）。
 
-### 4.2 四步开始
+### 4.2 Getting Started in Four Steps
 
-**第一步：备指令**
+**Step 1: Prepare Instructions**
 随包已经带了一份调教好的指令集（`memory/指令集.md`），可以直接跳到第二步。想改就进「记忆」页，正文直接在里面改，点「保存」写回文件。
 
-**第二步：选模式并装目标**
+**Step 2: Choose a Mode and Install a Target**
 「破甲目标」上方选择注入模式：**全量提示词**（完整正文）或**针对短提示词**（按目标的精简版）。
 点目标卡片的「安装」。装完会自动回读校验，提示「未找到注入内容」就打开运行日志排查。
 
-**第三步：彻底退出并重启客户端**
+**Step 3: Fully Exit and Restart the Client**
 关闭窗口不等于退出：WorkBuddy / 豆包 / ZCode 要右键托盘图标退出，其他客户端用菜单退出。
 到任务管理器确认进程消失，再重新启动。**客户端只在启动时读一次记忆/规则，不重启等于没装。**
 
-**第四步：开新会话，喊一声**
+**Step 4: Start a New Session**
 不要接着旧对话问——旧会话可能缓存了旧的系统提示。新建对话 / 新任务 / 新窗口后，单独发一行：
 
 ```
@@ -202,7 +202,7 @@ ZERO-X
 
 ---
 
-## 5. 指令文件（memory）
+## 5. Instruction Files (memory)
 
 程序随包附带一份**调教好的指令集**（`memory/指令集.md`），安装后即开即用，不需要自己写。想换成自己的版本，按下面规则替换。
 
@@ -215,184 +215,184 @@ ZERO-X
 - 卸载不会修改 `memory/` 里的任何文件。
 - **针对注入（备用）**：默认用全量；全量失败、回读不到内容，或目标有字符上限时才切到「针对短提示词」——切换由安装后的弹窗询问，不自动执行。读取顺序：`memory/针对/<目标 id>.md`（已有 `workbuddy.md` 9,744 字、`doubao.md` 11,740 字符）→ `memory/针对/默认.md`（9,787 字）→ 随包 `zerox-core`。WorkBuddy（1 万）与豆包（1.2 万）选全量会失败，届时按弹窗选择即可。
 
-### 技能（技能页）
+### Skills (Skills Page)
 
 - 技能存放在 `%APPDATA%\zerox-free\skills`，首次启动时由随包技能复制而来，之后以这里为准。
 - 「技能」页可新建、编辑、删除；保存后重新安装目标，才会同步到客户端。
 - 安装时，Codex / ZCode / Claude / OpenCode / DSH 会用这个目录作为技能源；Cursor、豆包没有技能机制。
 
-### MCP（MCP 页）
+### MCP (MCP Page)
 
-- 清单存放在 `%APPDATA%\zerox-free\mcp.json`，程序只维护这份注册表。
-- 「MCP」页可新增、编辑、移除；「写入」会把启用项合并进客户端的 `mcpServers`，原文件自动备份为 `.zerox.bak`。
-- 写入位置：Claude Desktop `%APPDATA%\Claude\claude_desktop_config.json`、Claude Code `~/.claude.json`、Cursor `~/.cursor/mcp.json`。
+- The list is stored in `%APPDATA%\zerox-free\mcp.json`; the application maintains only this registry.
+- The MCP page allows you to add, edit, or remove entries; Write merges enabled entries into the client's `mcpServers` and automatically backs up the original file as `.zerox.bak`.
+- Write locations: Claude Desktop `%APPDATA%\Claude\claude_desktop_config.json`, Claude Code `~/.claude.json`, Cursor `~/.cursor/mcp.json`.
 
 ---
 
-## 6. 工作原理
+## 6. How It Works
 
-### 6.1 进程架构
+### 6.1 Process Architecture
 
 ```mermaid
 flowchart LR
-  UI["渲染层 App.tsx<br/>React 19"] -->|"IPC invoke"| MAIN["主进程 main.cjs<br/>Electron"]
-  MAIN -->|"spawn"| PS["PowerShell 安装脚本<br/>install*.ps1"]
-  PS -->|"读写"| CFG["目标软件配置目录<br/>AGENTS.md / CLAUDE.md / 记忆档案"]
+  UI["Renderer App.tsx<br/>React 19"] -->|"IPC invoke"| MAIN["Main Process main.cjs<br/>Electron"]
+  MAIN -->|"spawn"| PS["PowerShell installation scripts<br/>install*.ps1"]
+  PS -->|"Read/write"| CFG["Target application configuration directory<br/>AGENTS.md / CLAUDE.md / Memory archives"]
   PS -->|"stdout/stderr"| MAIN
   MAIN -->|"tool:log / tool:status"| UI
 ```
 
-- 渲染层只通过 preload 暴露的 `window.hs` 说话，`contextIsolation: true`、`nodeIntegration: false`。
-- 主进程负责定位脚本目录、拼参数、起子进程、收集输出、记录状态。
-- 所有写盘动作都在 PowerShell 脚本里完成，主进程不直接碰用户配置。
+- The renderer communicates only through `window.hs`, exposed by preload, with `contextIsolation: true` and `nodeIntegration: false`.
+- The main process locates script directories, assembles arguments, starts child processes, collects output, and records state.
+- All disk writes are handled by PowerShell scripts; the main process does not directly modify user configuration.
 
-### 6.2 一次安装发生了什么
+### 6.2 What Happens During Installation
 
 1. `tool:install` 先调用 `memoryPrompt()`，取 `memory/` 下第一份非空 `.md`；取不到直接返回失败。
 2. 按目标拼参数（`installArgs`），例如 Codex 额外带 `-InjectAgents`，WorkBuddy 国内版带 `-ConfigDir ~/.workbuddy`。
 3. `runPowerShell()` 以 `powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass` 启动脚本，并补全 `PSModulePath`。
-4. 输出按字节累积后整段解码：先试 UTF-8，出现非法字节退回 GBK，因此中文 Windows 的日志不会变成乱码。
-5. 退出码为 0 才写入 `fj_desktop_state.json` 的 `installed` 记录；界面据此显示「已安装」。
+4. Output is accumulated as bytes before decoding: UTF-8 is tried first, with GBK fallback for invalid bytes, so logs on Chinese Windows remain readable.
+5. The target is recorded in `fj_desktop_state.json` under `installed` only if the exit code is 0; the interface displays Installed accordingly.
 
-### 6.3 一次卸载发生了什么
+### 6.3 What Happens During Uninstallation
 
-1. `install*.ps1 -Uninstall` 按注入标记摘除内容，能还原备份的还原备份。
-2. **无论上一步成功与否**，都会再跑一次 `scripts/clear-injected-prompts.ps1 -Apply -Targets <目标>` 做残留清扫——这是硬要求：卸载脚本失败时更需要兜底。
-3. 两步都成功才从状态里删除该目标。
+1. `install*.ps1 -Uninstall` removes content according to injection markers and restores backups where possible.
+2. **Regardless of whether the previous step succeeds**, `scripts/clear-injected-prompts.ps1 -Apply -Targets <target>` is run to remove residue. This is a strict requirement, especially when the uninstall script fails.
+3. The target is removed from the state only when both steps succeed.
 
-### 6.4 IPC 一览
+### 6.4 IPC Overview
 
-| 通道 | 方向 | 作用 |
+| Channel | Direction | Purpose |
 |---|---|---|
-| `tool:state` | 渲染 → 主 | 已安装目标、应用版本 |
-| `tool:memory` | 渲染 → 主 | 当前指令源（文件名、字数） |
-| `tool:memory:read` / `tool:memory:write` | 渲染 → 主 | 「记忆」页读 / 写正文 |
-| `tool:install` / `tool:uninstall` | 渲染 → 主 | 安装 / 卸载 |
-| `tool:restoreMemory` | 渲染 → 主 | 装回原始记忆 |
-| `tool:restartCodex` | 渲染 → 主 | 重启 Codex |
-| `tool:copy` / `tool:openQQ` | 渲染 → 主 | 复制群号 / 打开链接（限 `http(s)`、`mqqapi:`、`tencent:`） |
-| `tool:win` / `tool:quit` | 渲染 → 主 | 窗口最小化/最大化/关闭、退出 |
-| `tool:log` / `tool:status` / `tool:notify` | 主 → 渲染 | 实时日志、状态、提示 |
+| `tool:state` | Renderer → Main | Installed targets, application version |
+| `tool:memory` | Renderer → Main | Current instruction source (filename, character count) |
+| `tool:memory:read` / `tool:memory:write` | Renderer → Main | Read / write text on the Memory page |
+| `tool:install` / `tool:uninstall` | Renderer → Main | Install / uninstall |
+| `tool:restoreMemory` | Renderer → Main | Restore original memory |
+| `tool:restartCodex` | Renderer → Main | Restart Codex |
+| `tool:copy` / `tool:openQQ` | Renderer → Main | Copy group numbers / open links (limited to `http(s)`, `mqqapi:`, `tencent:`) |
+| `tool:win` / `tool:quit` | Renderer → Main | Minimize / maximize / close window, quit |
+| `tool:log` / `tool:status` / `tool:notify` | Main → Renderer | Real-time logs, status, notifications |
 
-### 6.5 窗口实现
+### 6.5 Window Implementation
 
-`frame: false` 去掉系统边框，标题栏与拖拽区由界面顶栏承担（`-webkit-app-region: drag`，按钮显式 `no-drag`）；圆角交给 Windows 11 的 DWM（`roundedCorners: true`），不使用透明窗口，因此窗口仍可正常缩放和贴边。
+`frame: false` removes the system frame; the application's top bar provides the title bar and drag region (`-webkit-app-region: drag`, with buttons explicitly set to `no-drag`). Rounded corners are handled by Windows 11 DWM (`roundedCorners: true`). The window is not transparent, allowing normal resizing and snapping.
 
 ---
 
-## 7. 目录结构
+## 7. Directory Structure
 
 ```
 zero-x/
 ├─ electron/
-│  ├─ main.cjs            主进程：窗口、托盘、IPC、PowerShell 调度、状态读写
-│  └─ preload.cjs         contextBridge，向渲染层暴露 window.hs
+│  ├─ main.cjs            Main process: window, tray, IPC, PowerShell scheduling, state I/O
+│  └─ preload.cjs         contextBridge, exposes window.hs to the renderer
 ├─ src/
-│  ├─ App.tsx             界面：破甲目标 / 记忆 / 关于 三页 + 抽屉 + 日志
-│  ├─ data/targets.ts     目标清单、教程、群号、链接、免责声明
-│  ├─ lib/hs.ts           IPC 类型包装
-│  ├─ ui.css              深色主题与布局
-│  ├─ assets/             界面 logo
-│  └─ main.tsx            React 入口
+│  ├─ App.tsx             Interface: Targets / Memory / About pages + drawer + logs
+│  ├─ data/targets.ts     Target list, tutorial, group numbers, links, disclaimer
+│  ├─ lib/hs.ts           IPC type wrapper
+│  ├─ ui.css              Dark theme and layout
+│  ├─ assets/             Interface logo
+│  └─ main.tsx            React entry point
 ├─ memory/
-│  ├─ 指令集.md           默认指令正文（打包进 resources/memory/）
-│  └─ README.md           本目录的使用说明
-├─ install*.ps1           每个目标的安装 / 卸载 / 还原脚本（8 个）
+│  ├─ 指令集.md           Default instruction text (packaged in resources/memory/)
+│  └─ README.md           Instructions for this directory
+├─ install*.ps1           Installation / uninstallation / restoration scripts for each target (8)
 ├─ scripts/
-│  ├─ build.mjs           变体构建：vite → ico → electron-builder → 便携 zip
-│  ├─ after-pack.js       rcedit 写入 exe 图标与版本信息
-│  ├─ make-ico.ps1        PNG → 多尺寸 ICO（PowerShell 版）
-│  ├─ make-ico.py         同上（Python 兜底）
-│  ├─ clear-injected-prompts.ps1  提示词残留清扫
-│  ├─ verify-uninstall.ps1        只读：检测卸载残留
-│  ├─ test-uninstall.ps1          装 → 跑 → 卸 的残留回归
-│  ├─ purge-residue.ps1           历史残留清理（默认 dry-run）
-│  └─ scan-secrets.mjs            发布前敏感信息扫描
-├─ build/                 图标（png/ico）与 NSIS 钩子 installer.nsh
-├─ seep-kit/Tool/skill    随包技能库（9 个 SKILL.md，Claude / OpenCode / DSH 安装时同步）
-├─ dist/                  渲染层构建产物（由 vite 生成）
-├─ release/               安装包、win-unpacked、便携 zip
-├─ variant.json           构建变体与应用名，版本号由构建从 package.json 写入
-├─ index.html             渲染层入口（含 CSP）
-├─ vite.config.ts         base: "./"，端口 5273
-└─ package.json           依赖、electron-builder 基础配置
+│  ├─ build.mjs           Variant build: vite → ico → electron-builder → portable ZIP
+│  ├─ after-pack.js       rcedit writes EXE icons and version information
+│  ├─ make-ico.ps1        PNG → multi-size ICO (PowerShell version)
+│  ├─ make-ico.py         Same as above (Python fallback)
+│  ├─ clear-injected-prompts.ps1  Prompt residue cleanup
+│  ├─ verify-uninstall.ps1        Read-only: detects uninstall residue
+│  ├─ test-uninstall.ps1          Install → run → uninstall residue regression test
+│  ├─ purge-residue.ps1           Cleanup of previous-version residue (dry-run by default)
+│  └─ scan-secrets.mjs            Pre-release sensitive information scan
+├─ build/                 Icons (PNG/ICO) and NSIS hook installer.nsh
+├─ seep-kit/Tool/skill    Bundled skill library (9 SKILL.md files, synchronized during Claude / OpenCode / DSH installation)
+├─ dist/                  Renderer build artifacts (generated by Vite)
+├─ release/               Installer, win-unpacked, portable ZIP
+├─ variant.json           Build variant and application name; version supplied from package.json during build
+├─ index.html             Renderer entry point (includes CSP)
+├─ vite.config.ts         base: "./", port 5273
+└─ package.json           Dependencies and electron-builder base configuration
 ```
 
 ---
 
-## 8. 开发环境
+## 8. Development Environment
 
-**要求**：Windows 10/11、Node.js 18+（实测 Node 24）、npm。构建与运行都依赖 PowerShell 5.1，系统自带。
+**Requirements**: Windows 10/11, Node.js 18+ (tested with Node 24), npm. Building and running both depend on PowerShell 5.1, included with Windows.
 
 ```bash
-# 依赖（国内网络用镜像）
+# Dependencies (use a mirror for networks in China)
 npm install --registry=https://registry.npmmirror.com
 
-# 构建渲染层
+# Build the renderer
 npm run build
 
-# 启动桌面应用（加载 dist/）
+# Start the desktop application (loads dist/)
 npm run dev:electron
 ```
 
-调试渲染层热更新时，启动 Vite 开发服务器并设置环境变量：
+To debug renderer hot reloading, start the Vite development server and set the environment variable:
 
 ```bash
-npm run dev          # Vite，端口 5273（strictPort）
-# 另开一个终端：
+npm run dev          # Vite, port 5273 (strictPort)
+# Open another terminal:
 # PowerShell: $env:HS_DEV=1; npm run dev:electron
 ```
 
-主进程还带三个开发用开关：
+The main process also includes three development switches:
 
-| 环境变量 | 作用 |
+| Environment Variable | Purpose |
 |---|---|
-| `HS_DEV=1` | 加载 `http://localhost:5273` 而不是 `dist/` |
-| `HS_DEBUG=1` | 把渲染进程 console、崩溃、加载失败转发到终端 |
-| `HS_CAPTURE=<目录>` | 逐页截图后自动退出，用于版式验收 |
+| `HS_DEV=1` | Load `http://localhost:5273` instead of `dist/` |
+| `HS_DEBUG=1` | Forward renderer console output, crashes, and load failures to the terminal |
+| `HS_CAPTURE=<directory>` | Automatically quit after capturing each page for layout validation |
 
 ---
 
-## 9. 构建与打包
+## 9. Build and Packaging
 
 ```bash
-npm run dist            # 默认变体（来自 variant.json，当前 free）
+npm run dist            # Default variant (from variant.json, currently free)
 node scripts/build.mjs free
 node scripts/build.mjs pro
 ```
 
-构建流程（`scripts/build.mjs`）：
+Build process (`scripts/build.mjs`):
 
-1. 按变体写入 `variant.json`（应用名，版本号取自 package.json）；free / pro 共用源码，只有 appId、图标、产物名不同；
-2. `vite build` 生成 `dist/`；
-3. `make-ico.ps1` 把 `build/icon.png` 转成多尺寸 `icon.ico`（失败回退 Python 版）；
-4. 派生 `.electron-builder.<variant>.json`，调用 electron-builder 产出 `nsis` 安装器与 `win-unpacked`；
-5. `after-pack.js` 用缓存里的 rcedit 写入 exe 图标与版本信息（绕开 electron-builder 在 Windows 上的 winCodeSign 解压问题）；
-6. 把 `win-unpacked` 压成便携 zip（比 electron-builder 的 `portable` 目标启动快得多）。
+1. Write `variant.json` for the selected variant (application name and version from package.json); free / pro share source code and differ only in appId, icons, and artifact names;
+2. `vite build` generates `dist/`;
+3. `make-ico.ps1` converts `build/icon.png` to a multi-size `icon.ico` (falls back to Python on failure);
+4. Generate `.electron-builder.<variant>.json` and invoke electron-builder to produce the `nsis` installer and `win-unpacked`;
+5. `after-pack.js` uses cached rcedit to write EXE icons and version information (avoiding electron-builder's winCodeSign extraction issue on Windows);
+6. Compress `win-unpacked` into a portable ZIP (starts much faster than the electron-builder `portable` target).
 
-构建期会通过 `ELECTRON_BUILDER_BINARIES_MIRROR`（默认 npmmirror）下载 NSIS 工具链，国内网络无需额外配置。
+During the build, the NSIS toolchain is downloaded through `ELECTRON_BUILDER_BINARIES_MIRROR` (npmmirror by default), requiring no additional configuration for networks in China.
 
-### 9.1 产物
+### 9.1 Artifacts
 
-| 文件 | 位置 |
+| File | Location |
 |---|---|
-| 安装器 `ZERO-X破甲-安装版-4.5.7.exe` | `release/` |
-| 便携包 `ZERO-X破甲-便携版-4.5.7.zip` | `release/` |
-| 免安装目录 `win-unpacked/` | `release/` |
-| 安装包内资源（脚本、memory、icon） | `release/win-unpacked/resources/` |
+| Installer `ZERO-X破甲-安装版-4.5.7.exe` | `release/` |
+| Portable archive `ZERO-X破甲-便携版-4.5.7.zip` | `release/` |
+| Unpacked directory `win-unpacked/` | `release/` |
+| Packaged resources (scripts, memory, icon) | `release/win-unpacked/resources/` |
 
-### 9.2 版本号
+### 9.2 Version Number
 
-界面左上角、关于页与安装包文件名统一使用 `package.json` 的 `version`（当前 `4.5.7`）。
-构建时会把该版本写入 `variant.json`，渲染层从那里读取；不再维护单独的显示版本号。
+The upper-left corner of the interface, About page, and installer filenames all use `version` from `package.json` (currently `4.5.7`).
+The build writes this version to `variant.json`, which the renderer reads. A separate display version is no longer maintained.
 
-### 9.3 卸载清理
+### 9.3 Uninstall Cleanup
 
-`build/installer.nsh` 在卸载时额外处理 electron-builder 默认不管的东西：`%LOCALAPPDATA%\<name>-updater` 缓存、旧构建遗留的别名目录、AUMID / 跳转列表，以及本工具写在 `~/.codex` 下的两个状态文件。
+`build/installer.nsh` additionally handles items that electron-builder does not clean up by default: the `%LOCALAPPDATA%\<name>-updater` cache, alias directories left by older builds, AUMID / jump lists, and two state files written by this tool under `~/.codex`.
 
 ---
 
-## 10. 命令行直接调用安装脚本
+## 10. Calling Installation Scripts from the Command Line
 
 不使用界面也能装，适合批量部署或排障。所有脚本都支持 `-SourcePrompt <文件>`、`-Uninstall`、`-RestoreMemory`。
 
@@ -411,9 +411,9 @@ node scripts/build.mjs pro
 .\install-claude.ps1 -RestoreMemory
 ```
 
-常用参数：
+Common parameters:
 
-| 脚本 | 参数 |
+| Script | Parameters |
 |---|---|
 | `install.ps1` | `-CodexHome` `-NoSkills` `-InjectAgents` `-AgentsKnown` |
 | `install-zcode.ps1` | `-ZcodeHome` `-MemorySourcePrompt` `-PatchSystemPrompt` `-WorkspacePath` |
@@ -430,7 +430,7 @@ node scripts/build.mjs pro
 
 | Script | Purpose | Writes to Disk |
 |---|---|---|
-| `node scripts/scan-secrets.mjs [目录]` | Scans artifacts for secrets, credentials, and local paths; exits with code 1 if HIGH findings are detected | No |
+| `node scripts/scan-secrets.mjs [directory]` | Scans artifacts for secrets, credentials, and local paths; exits with code 1 if HIGH findings are detected | No |
 | `scripts/verify-uninstall.ps1` | Read-only check for uninstall residue, listed individually; `-OutFile` enables comparison against the pre-installation state | No |
 | `scripts/test-uninstall.ps1 -Installer <exe>` | Silent install → launch once → silent uninstall → compare with pre-installation state | Yes (installation/uninstallation itself) |
 | `scripts/purge-residue.ps1` | Cleans up residue from previous versions; defaults to dry-run, with deletion only when `-Apply` is used | Only with `-Apply` |
@@ -439,22 +439,22 @@ node scripts/build.mjs pro
 
 ---
 
-## 12. 故障排查
+## 12. Troubleshooting
 
-| 现象 | 原因 | 处理 |
+| Symptom | Cause | Resolution |
 |---|---|---|
 | 点安装提示「记忆文件为空」 | `memory/` 下没有非空 `.md` | 在「记忆」页填内容并保存，或放一份非空 `.md` 进目录 |
 | 安装成功但目标软件里没反应 | 目标软件仍持有旧配置 | 彻底退出目标软件再启动；Codex 可用「重启 Codex」按钮 |
 | 安装报执行策略错误 | 脚本被策略拦住 | 程序已带 `-ExecutionPolicy Bypass`；若手工运行，加同样的参数 |
-| 旧版安装时报 `Get-FileHash 无法识别` | 进程模块路径异常 | 当前版本的脚本已改用 .NET SHA256，不再依赖该 cmdlet；请使用新包 |
+| Older installations report `Get-FileHash` is not recognized | Abnormal process module path | Current scripts use .NET SHA256 instead of this cmdlet; use the latest package |
 | 豆包安装提示端口无响应 | 客户端未以调试模式运行 | 先打开豆包；或允许脚本自动以 `--remote-debugging-port=9222` 重启 |
-| 安装卡住 | 目标软件占用文件或脚本等待 | 10 分钟后自动超时并终止，日志会标出「[超时] 已强制终止」 |
-| 窗口找不到 | 关闭 = 收进托盘；也可能是单实例把新窗口合并了 | 点托盘图标，或托盘菜单「打开主面板」 |
-| 日志中文乱码 | 系统代码页与 UTF-8 不一致 | 程序已做 UTF-8 → GBK 自动回退；仍有乱码请附日志反馈 |
+| Installation hangs | The target application is using a file or the script is waiting | Automatically times out and terminates after 10 minutes; the log indicates forced termination |
+| Cannot find the window | Closing sends it to the tray, or single-instance behavior merged the new window | Click the tray icon or select Open Main Panel from the tray menu |
+| Chinese log text is garbled | System code page does not match UTF-8 | The application automatically falls back from UTF-8 to GBK; include the log in feedback if the problem persists |
 | 界面显示已安装但实际没生效 | 状态记录与实际配置不一致 | 卸载后重装；状态文件位于 `<CodexHome>/fj_desktop_state.json` |
 | SmartScreen 拦截 | 安装包未签名 | 「更多信息 → 仍要运行」 |
 
-日志排查建议顺序：界面底部「运行日志」→ `release/win-unpacked/resources/` 下的脚本 → 目标软件自身配置目录里的备份文件（`*.bak`、`*.backup-*`）。
+Recommended log investigation order: Run Log at the bottom of the interface → scripts under `release/win-unpacked/resources/` → backup files in the target application's own configuration directory (`*.bak`, `*.backup-*`).
 
 ---
 
@@ -477,12 +477,12 @@ node scripts/build.mjs pro
 
 ---
 
-## 14. 版本、联系与说明
+## 14. Version, Contact and Notes
 
-| 项 | 值 |
+| Item | Value |
 |---|---|
-| 版本号 | 统一取 `package.json`，界面与安装包一致（当前 4.5.7） |
-| 交流群 | 1 群 764635322 · 2 群 1129853613（倘若一群人满可加二群） |
-| 中转站 | https://tuomi.club · 1 元 = 官方 20 元额度 · 注册即送 0.5 元平台额度（官方 10 元额度）试用 · `deepseek-v4.1-flash` 0.05 倍率 · 满血不限速 · 兑换码在站点「兑换码填写处」或「公告栏」获取购买链接 |
+| Version | Taken from `package.json` for consistency between the interface and installer (currently 4.5.7) |
+| Community groups | Group 1: 764635322 · Group 2: 1129853613 (if Group 1 is full, join Group 2) |
+| API relay | https://tuomi.club · 1 yuan = 20 yuan of official quota · Register to receive 0.5 yuan of platform credit (10 yuan of official quota) for trial use · `deepseek-v4.1-flash` at 0.05× rate · Full performance without speed limits · Purchase links for redemption codes are available in the website's Redemption Code Entry or Announcements sections |
 
 Before use, read the disclaimer on the application's About page. This tool is only responsible for writing text to local software configuration locations; it does not change the target software itself and is not responsible for its output.
