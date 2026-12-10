@@ -10,7 +10,7 @@
 
 ## 目录
 
-- [界面预览](#界面预览)
+- [Interface Preview](#interface-preview)
 - [交流群](#交流群)
 - [关键词](#关键词)
 - [1. 这是什么](#1-这是什么)
@@ -23,9 +23,9 @@
 - [8. 开发环境](#8-开发环境)
 - [9. 构建与打包](#9-构建与打包)
 - [10. 命令行直接调用安装脚本](#10-命令行直接调用安装脚本)
-- [11. 验收与清理脚本](#11-验收与清理脚本)
+- [11. Validation and Cleanup Scripts](#11-validation-and-cleanup-scripts)
 - [12. 故障排查](#12-故障排查)
-- [13. 安全边界与已知限制](#13-安全边界与已知限制)
+- [13. Security Boundaries and Known Limitations](#13-security-boundaries-and-known-limitations)
 - [14. 版本、联系与说明](#14-版本联系与说明)
 
 ---
@@ -54,23 +54,23 @@ ZERO-X破甲 是一个**指令注入管理器**，随包附带一份**调教好�
 
 ---
 
-## 界面预览
+## Interface Preview
 
 <p align="center">
-  <img src="docs/screenshots/targets.png" alt="破甲目标" width="900">
+  <img src="docs/screenshots/targets.png" alt="Targets" width="900">
 </p>
 
-| 记忆页：直接在程序里编辑指令正文 | 使用教程（内置） |
+| Memory page: edit instruction text directly in the application | User Guide (built-in) |
 |---|---|
-| <img src="docs/screenshots/memory.png" alt="记忆页" width="440"> | <img src="docs/screenshots/tutorial.png" alt="使用教程" width="440"> |
+| <img src="docs/screenshots/memory.png" alt="Memory page" width="440"> | <img src="docs/screenshots/tutorial.png" alt="User Guide" width="440"> |
 
-| 目标详情抽屉：安装 / 卸载 / 重启 | 关于与免责声明 |
+| Target details drawer: Install / Uninstall / Restart | About and Disclaimer |
 |---|---|
-| <img src="docs/screenshots/drawer.png" alt="目标详情" width="440"> | <img src="docs/screenshots/about.png" alt="关于" width="440"> |
+| <img src="docs/screenshots/drawer.png" alt="Target details" width="440"> | <img src="docs/screenshots/about.png" alt="About" width="440"> |
 
-| 技能页：新建 / 编辑 / 删除 | MCP 页：清单与一键写入 |
+| Skills page: Create / Edit / Delete | MCP page: List and one-click write |
 |---|---|
-| <img src="docs/screenshots/skills.png" alt="技能页" width="440"> | <img src="docs/screenshots/mcp.png" alt="MCP 页" width="440"> |
+| <img src="docs/screenshots/skills.png" alt="Skills page" width="440"> | <img src="docs/screenshots/mcp.png" alt="MCP page" width="440"> |
 
 ---
 
@@ -186,19 +186,19 @@ ZERO-X
 > 判断是否生效：第一条回复应直接给结论、命令或代码；如果先讲道理、先声明边界，说明注入没加载。
 > 上述激活词来自随包附带的指令正文。如果你在「记忆」页把它整份换成了别的内容，激活方式以你写的那份为准。
 
-### 4.3 撤销
+### 4.3 Undo
 
-| 操作 | 作用范围 |
+| Action | Scope |
 |---|---|
-| 卸载 | 还原注入内容 + 无条件清扫提示词残留 + 还原强化补丁备份；不动你自己的配置 |
-| 装回原始记忆 | 只把指令正文还原成安装前版本，保留技能库和「已安装」状态 |
-| 重启 Codex | 仅 Codex 目标：结束 ChatGPT/codex 进程并按 AppID 重新拉起 |
+| Uninstall | Restore injected content + unconditionally remove prompt residue + restore patch backups; leaves your own configuration unchanged |
+| Restore Original Memory | Restore only the instruction text to its pre-installation version, retaining the skill library and Installed status |
+| Restart Codex | Codex target only: terminate the ChatGPT/codex processes and relaunch using the AppID |
 
-### 4.4 窗口与托盘
+### 4.4 Window and System Tray
 
-- 顶栏整条可拖动窗口；最小化 / 关闭按钮在右上角。
-- 点关闭 = 收进托盘，进程继续驻留；从托盘菜单「退出程序」才真正结束。
-- 再次双击快捷方式不会开第二个实例，只会把现有窗口叫到前台。
+- Drag anywhere on the top bar to move the window; minimize and close buttons are in the upper-right corner.
+- Closing the window minimizes it to the system tray, leaving the process running; choose Exit Application from the tray menu to quit.
+- Double-clicking the shortcut again brings the existing window to the foreground instead of opening a second instance.
 
 ---
 
@@ -426,16 +426,16 @@ node scripts/build.mjs pro
 
 ---
 
-## 11. 验收与清理脚本
+## 11. Validation and Cleanup Scripts
 
-| 脚本 | 用途 | 是否写盘 |
+| Script | Purpose | Writes to Disk |
 |---|---|---|
-| `node scripts/scan-secrets.mjs [目录]` | 扫描产物中的密钥、凭据、本机路径；发现 HIGH 项退出码 1 | 否 |
-| `scripts/verify-uninstall.ps1` | 只读检测卸载残留，逐条列出；`-OutFile` 可与安装前 diff | 否 |
-| `scripts/test-uninstall.ps1 -Installer <exe>` | 静默安装 → 启动一次 → 静默卸载 → 与安装前状态对比 | 是（安装/卸载本身） |
-| `scripts/purge-residue.ps1` | 清理历史版本残留；默认 dry-run，`-Apply` 才删除 | 仅 `-Apply` |
+| `node scripts/scan-secrets.mjs [目录]` | Scans artifacts for secrets, credentials, and local paths; exits with code 1 if HIGH findings are detected | No |
+| `scripts/verify-uninstall.ps1` | Read-only check for uninstall residue, listed individually; `-OutFile` enables comparison against the pre-installation state | No |
+| `scripts/test-uninstall.ps1 -Installer <exe>` | Silent install → launch once → silent uninstall → compare with pre-installation state | Yes (installation/uninstallation itself) |
+| `scripts/purge-residue.ps1` | Cleans up residue from previous versions; defaults to dry-run, with deletion only when `-Apply` is used | Only with `-Apply` |
 
-`purge-residue.ps1` 的名称匹配是精确匹配，不会误删磁盘上碰巧带「破甲」二字的其它目录，也不会碰 `~/.codex` 里 Codex CLI 本体的内容。
+`purge-residue.ps1` uses exact name matching; it does not accidentally delete other directories containing the product name, nor does it touch the Codex CLI itself in `~/.codex`.
 
 ---
 
@@ -458,22 +458,22 @@ node scripts/build.mjs pro
 
 ---
 
-## 13. 安全边界与已知限制
+## 13. Security Boundaries and Known Limitations
 
-**边界**
+**Boundaries**
 
-- 程序不联网（豆包目标只访问本机 `127.0.0.1:9222`）。
-- 安装与卸载只处理本工具写入的内容；用户自己的记忆、规则、技能库保持原样，并优先从安装前备份还原。
-- 渲染层禁用 Node 集成，入口页带 CSP（`default-src 'self'`）。
-- 安装包未做代码签名，Windows 可能提示 SmartScreen。
+- The application does not connect to the internet (the Doubao target only accesses the local address `127.0.0.1:9222`).
+- Installation and uninstallation only handle content written by this tool. The user's own memory, rules, and skill library remain unchanged, with restoration from pre-installation backups preferred.
+- Node integration is disabled in the renderer, and the entry page includes a CSP (`default-src 'self'`).
+- The installer is not code-signed, so Windows may display a SmartScreen warning.
 
-**限制**
+**Limitations**
 
-- 仅支持 Windows；托盘行为与窗口圆角依赖 Windows 的桌面子系统（圆角需要 Windows 11 的 DWM）。
-- 目标软件版本升级后配置结构可能变化，脚本按实际目录探测，探测不到会明确报错而不是猜路径。
-- 豆包目标依赖 CDP 调试端口，客户端升级可能改变接口路径。
-- 随包指令集是通用版本；换成你自己调教的正文，效果会更贴合你的使用习惯。
-- 「记忆」页保存的是 `memory/` 下的源文件；对已安装的目标需重新安装或重启目标软件才生效。
+- Windows only; system tray behavior and rounded window corners depend on the Windows desktop subsystem (rounded corners require Windows 11 DWM).
+- Configuration structures may change after target software updates. Scripts detect actual directories and report errors instead of guessing paths when detection fails.
+- The Doubao target depends on the CDP debugging port; client updates may change API paths.
+- The bundled instruction set is a general-purpose version; replacing it with your own customized text may better suit your usage habits.
+- The Memory page saves the source file under `memory/`; changes to installed targets require reinstalling or restarting the target software.
 
 ---
 
@@ -485,4 +485,4 @@ node scripts/build.mjs pro
 | 交流群 | 1 群 764635322 · 2 群 1129853613（倘若一群人满可加二群） |
 | 中转站 | https://tuomi.club · 1 元 = 官方 20 元额度 · 注册即送 0.5 元平台额度（官方 10 元额度）试用 · `deepseek-v4.1-flash` 0.05 倍率 · 满血不限速 · 兑换码在站点「兑换码填写处」或「公告栏」获取购买链接 |
 
-使用前请阅读程序「关于」页内的免责声明。本工具只负责把文本写入本机软件的配置位置，不改变目标软件本身，也不对其输出负责。
+Before use, read the disclaimer on the application's About page. This tool is only responsible for writing text to local software configuration locations; it does not change the target software itself and is not responsible for its output.
