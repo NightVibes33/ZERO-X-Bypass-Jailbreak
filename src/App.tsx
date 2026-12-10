@@ -1,8 +1,8 @@
 ﻿/**
- * ZERO-X破甲 · 界面
+ * ZERO-X Bypass · Interface
  *
- * 布局：顶部导航 + 目标卡片网格 + 右侧抽屉，
- * 组件与配色全部来自 Astryx 深色主题。功能仍走 preload 暴露的 window.hs。
+ * Layout: top navigation + target card grid + right-side drawer.
+ * Components and colors use the Astryx dark theme. Functionality uses window.hs exposed by preload.
  */
 import { useCallback, useEffect, useMemo, useState } from "react";
 
@@ -71,14 +71,14 @@ export function App() {
   const [logOpen, setLogOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [tutorialOpen, setTutorialOpen] = useState(false);
-  // 「记忆」页：编辑 memory 目录里的指令正文
+  // Memory page: edit instruction text in the memory directory
   const [memName, setMemName] = useState("指令集.md");
   const [memText, setMemText] = useState("");
   const [memSaved, setMemSaved] = useState("");
   const [memBusy, setMemBusy] = useState(false);
   // 注入模式：full = memory 下完整提示词；targeted = memory/针对 下按目标的短提示词
   const [injectMode, setInjectMode] = useState<InjectMode>("full");
-  // 「技能」页：浏览与编辑随包技能库
+  // Skills page: browse and edit the bundled skill library
   const [skillItems, setSkillItems] = useState<SkillItem[]>([]);
   const [skillTargets, setSkillTargets] = useState<Record<string, SkillTargetState>>({});
   const [skillId, setSkillId] = useState("");
@@ -87,7 +87,7 @@ export function App() {
   const [skillBusy, setSkillBusy] = useState(false);
   const [newSkillName, setNewSkillName] = useState("");
   const [newSkillDesc, setNewSkillDesc] = useState("");
-  // 「MCP」页：注册表 + 一键写入客户端
+  // MCP page: registry and one-click writing to clients
   const [mcpServers, setMcpServers] = useState<McpServer[]>([]);
   const [mcpTargets, setMcpTargets] = useState<Record<string, string>>({});
   const [mcpFile, setMcpFile] = useState("");
@@ -127,14 +127,14 @@ export function App() {
     setMemSaved(f.text);
   }, []);
 
-  // 只在进入记忆页时读盘：安装后的自动刷新不能把正在编辑的内容冲掉
+  // Read from disk only when entering the memory page: automatic refresh must not overwrite active edits
   useEffect(() => {
     if (section === "memory") void loadMemory();
   }, [section, loadMemory]);
 
   const memDirty = memText !== memSaved;
 
-  // 「技能」页：进页面时读列表，点左侧读一份正文
+  // Skills page: load the list upon entry and read the selected item on the left
   const loadSkillList = useCallback(async () => {
     const list = await hs.skillsList();
     setSkillItems(list.items);
@@ -184,7 +184,7 @@ export function App() {
     }
   };
 
-  /** 新建技能：只收名称与一句描述，正文用模板打开，随后可直接编辑。 */
+  /** Create a skill using a name and short description, then open its editable template. */
   const createSkill = async () => {
     const name = newSkillName.trim();
     if (!name) {
@@ -218,7 +218,7 @@ export function App() {
     setToast(`Deleted ${r.id}`);
   };
 
-  // 「MCP」页
+  // MCP page
   const loadMcp = useCallback(async () => {
     const j = await hs.mcpList();
     setMcpServers(j.servers);
@@ -250,7 +250,7 @@ export function App() {
     setMcpEnv("");
   };
 
-  /** 环境变量按「一行一个 KEY=VALUE」输入，空行忽略。 */
+  /** Enter environment variables as one KEY=VALUE per line; blank lines are ignored. */
   const parseEnv = (text: string) => {
     const env: Record<string, string> = {};
     for (const line of text.split(/\r?\n/)) {
@@ -303,7 +303,7 @@ export function App() {
       setToast("Write failed: " + (r.error || "Unknown error"));
       return;
     }
-    setToast(`已写入 ${targetId}（${r.count} 个）`);
+    setToast(`Written to ${targetId} (${r.count} entries)`);
   };
 
   // 「深度」页：客户端补丁
@@ -347,7 +347,7 @@ export function App() {
     try {
       localStorage.setItem("zx.patchEnabled", JSON.stringify(next));
     } catch {
-      /* 隐私模式下写不了就只在内存生效 */
+      /* If storage is unavailable in private mode, keep the setting in memory only */
     }
     const p = patchOf(targetId);
     if (!p) return;
@@ -476,8 +476,8 @@ export function App() {
   };
 
   /**
-   * 加群：先把群号复制到剪贴板（这台机器上一定能用），再尝试唤起 QQ 的加群卡片。
-   * 没装 QQ 时 mqqapi:// 会静默失败，所以复制这一步必须在前，提示里也要给群号。
+   * Joining a group: copy the group number to the clipboard first, then try opening the QQ group card.
+   * If QQ is not installed, mqqapi:// fails silently; copy first and include the group number in the notification.
    */
   const joinGroup = async () => {
     const c = await hs.copy(QQ_GROUP);
@@ -505,7 +505,7 @@ export function App() {
           </div>
 
           <TabList value={section} onChange={(v) => setSection(v as Section)} size="sm">
-            <Tab value="targets" label="破甲目标" />
+            <Tab value="targets" label="Targets" />
             <Tab value="memory" label="Memory" />
             <Tab value="skills" label="Skills" />
             <Tab value="mcp" label="MCP" />
@@ -602,7 +602,7 @@ export function App() {
                   className="zx-mem__text"
                   value={memText}
                   spellCheck={false}
-                  placeholder="把提示词正文粘到这里，再点保存。"
+                  placeholder="Paste instruction text here, then click Save."
                   onChange={(e) => setMemText(e.target.value)}
                 />
                 <div className="zx-row">
@@ -797,7 +797,7 @@ export function App() {
               <article className="zx-panel">
                 <h3>{APP_NAME} v{APP_VERSION}</h3>
                 <p className="zx-card__desc">
-                  本地工具 · 无需登录 · 全部注入都在本机完成。指令正文在「记忆」页直接改，保存即写回 memory 目录。
+                  Local tool · No login required · All injection takes place locally. Edit instruction text on the Memory page; saving writes it back to the memory directory.
                 </p>
                 <div className="zx-row">
                   <Button label="Join QQ group" variant="secondary" onClick={() => void joinGroup()} />

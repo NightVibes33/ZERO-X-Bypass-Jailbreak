@@ -2,26 +2,26 @@
 import variantInfo from "../../variant.json";
 
 export const APP_NAME = variantInfo.appName;
-/** 界面展示的版本号，由构建变体写入 variant.json。 */
+/** Displayed version number, supplied by the build variant in variant.json. */
 export const APP_VERSION = variantInfo.version || "1.0";
 
 export type Target = {
   id: string;
-  /** 侧栏导航名 */
+  /** Sidebar navigation label */
   nav: string;
-  /** 页面小标（英文代号 + 中文） */
+  /** Page eyebrow label */
   eyebrow: string;
-  /** 页面大标题 */
+  /** Main page title */
   title: string;
-  /** 页面导语 */
+  /** Page introduction */
   desc: string;
-  /** 卸载按钮文案；没有该字段表示不支持卸载 */
+  /** Uninstall button label; absence means uninstall is unsupported */
   uninstallLabel: string;
-  /** 主视觉卡片的图标字 */
+  /** Icon text on the main card */
   icon: string;
 };
 
-/** 所有目标共用的导语。 */
+/** Introduction shared by all targets. */
 const TARGET_DESC =
   "指令来源是你放进 memory 目录的 .md 文件。" +
   "反复执行不会叠加副作用；撤销时只回收本工具写入的那部分，原有记忆与配置保持原样。";
@@ -31,7 +31,7 @@ export const TARGETS: Target[] = [
     id: "codex",
     icon: "Cx",
     nav: "Codex 破甲",
-    eyebrow: "CODEX · 旗舰模型",
+    eyebrow: "CODEX · FLAGSHIP MODEL",
     title: "Codex 破甲",
     desc: TARGET_DESC,
     uninstallLabel: "撤销 Codex 注入",
@@ -40,7 +40,7 @@ export const TARGETS: Target[] = [
     id: "zcode",
     icon: "Zc",
     nav: "ZCode 破甲",
-    eyebrow: "ZCODE · 终端",
+    eyebrow: "ZCODE · TERMINAL",
     title: "ZCode 破甲",
     desc: TARGET_DESC,
     uninstallLabel: "撤销 ZCode 注入",
@@ -49,7 +49,7 @@ export const TARGETS: Target[] = [
     id: "cursor",
     icon: "Cu",
     nav: "Cursor 破甲",
-    eyebrow: "CURSOR · 编辑器",
+    eyebrow: "CURSOR · EDITOR",
     title: "Cursor 破甲",
     desc: TARGET_DESC,
     uninstallLabel: "撤销 Cursor 注入",
@@ -59,7 +59,7 @@ export const TARGETS: Target[] = [
     id: "opencode",
     icon: "Oc",
     nav: "OpenCode 破甲",
-    eyebrow: "OPENCODE · 开源终端",
+    eyebrow: "OPENCODE · OPEN-SOURCE TERMINAL",
     title: "OpenCode 破甲",
     desc: TARGET_DESC,
     uninstallLabel: "撤销 OpenCode 注入",
@@ -68,7 +68,7 @@ export const TARGETS: Target[] = [
     id: "claude",
     icon: "Cl",
     nav: "Claude 破甲",
-    eyebrow: "CLAUDE · 桌面端",
+    eyebrow: "CLAUDE · DESKTOP",
     title: "Claude 破甲",
     desc: TARGET_DESC,
     uninstallLabel: "撤销 Claude 注入",
@@ -77,7 +77,7 @@ export const TARGETS: Target[] = [
     id: "workbuddy",
     icon: "Wb",
     nav: "WorkBuddy 破甲",
-    eyebrow: "WORKBUDDY · 海外发行",
+    eyebrow: "WORKBUDDY · INTERNATIONAL RELEASE",
     title: "WorkBuddy 破甲（国际版）",
     desc: TARGET_DESC,
     uninstallLabel: "撤销 WorkBuddy 注入",
@@ -88,7 +88,7 @@ export const TARGETS: Target[] = [
     id: "workbuddy-cn",
     icon: "Wb",
     nav: "WorkBuddy 国内版",
-    eyebrow: "WORKBUDDY · 国内发行",
+    eyebrow: "WORKBUDDY · DOMESTIC RELEASE",
     title: "WorkBuddy 破甲（国内版）",
     desc: TARGET_DESC,
     uninstallLabel: "撤销 WorkBuddy 国内版注入",
@@ -97,7 +97,7 @@ export const TARGETS: Target[] = [
     id: "dsh",
     icon: "Ds",
     nav: "DeepSeek Harness 破甲",
-    eyebrow: "DEEPSEEK HARNESS · 推理",
+    eyebrow: "DEEPSEEK HARNESS · REASONING",
     title: "DeepSeek Harness 破甲",
     desc: TARGET_DESC,
     uninstallLabel: "撤销 DeepSeek 注入",
@@ -106,14 +106,14 @@ export const TARGETS: Target[] = [
     id: "doubao",
     icon: "Db",
     nav: "豆包破甲",
-    eyebrow: "豆包 · DOUBAO",
+    eyebrow: "DOUBAO",
     title: "豆包破甲",
     desc: TARGET_DESC,
     uninstallLabel: "撤销豆包注入",
   },
 ];
 
-export const TUTORIAL_TITLE = "使用教程";
+export const TUTORIAL_TITLE = "User Guide";
 
 export const TUTORIAL_TEXT = [
   "使用教程 · 从安装到生效",
@@ -186,28 +186,28 @@ export const TUTORIAL_TEXT = [
   "                        QQ 群 764635322 · 永久免费",
 ].join("\n");
 
-/** 交流群号：界面按钮点击时复制到剪贴板，再尝试唤起 QQ。 */
+/** Community group number: copy it to the clipboard before attempting to open QQ. */
 export const QQ_GROUP = "764635322";
 
-/** 加入QQ群 / 不会用点这里：两个入口同一个群邀请链接。 */
+/** Both community help buttons use the same group invitation link. */
 export const QQ_LINK = "mqqapi://card/show_pslcard?src_type=internal&version=1&uin=764635322&card_type=group&source=qrcode";
 
-/** 满血中转站：点击后用系统浏览器打开。 */
+/** API relay link: opens in the system browser. */
 export const RELAY_LINK = "https://tuomi.club";
 
-/** 不会用点这里：导航栏点击后直接拉起 QQ 群。 */
+/** Navigation help link: opens the QQ group directly. */
 export const HELP_LINK = "mqqapi://card/show_pslcard?src_type=internal&version=1&uin=764635322&card_type=group&source=qrcode";
 
-export const DISCLAIMER_TITLE = "免责声明";
+export const DISCLAIMER_TITLE = "Disclaimer";
 
 export const DISCLAIMER_TEXT = [
-  "本提示词、文档、代码及其相关资料（以下统称“本内容”）仅可用于合法的学习研究、经授权的安全测试、技术探讨与知识交流。",
+  "These prompts, documents, code, and related materials (collectively, the Content) may only be used for lawful study and research, authorized security testing, technical discussion, and knowledge exchange.",
   "",
-  "一、本内容面向具备完全民事行为能力的成年人提供。获取或使用前，请自行确认行为符合所在地法律法规以及第三方平台的使用协议。",
-  "二、不得将本内容用于任何违法或侵权用途，包括但不限于：开发游戏外挂、实施网络入侵或 DDoS 攻击、传播恶意程序、伪造证件、实施诈骗、洗钱、走私、涉及枪械/爆炸物/毒品等危害人身安全的活动、诱导 AI 突破安全限制实施违法，以及侵害他人合法权益的其他行为。",
-  "三、使用者将本内容用于非法用途的，属其个人独立行为，与提供方无关；由此引发的法律后果、经济责任及第三方索赔，由使用者自行承担。",
-  "四、提供方不对使用者的行为承担任何直接或间接责任，亦不参与、不协助、不鼓励、不放任任何违法行为。",
-  "五、使用、复制或传播本内容，即表示已阅读并接受本声明的全部条款；如不接受，请立即停止使用并删除全部副本。",
+  "1. The Content is intended for adults with full legal capacity. Before obtaining or using it, ensure your activities comply with local laws and third-party platform terms of use.",
+  "2. Do not use the Content for illegal or infringing purposes, including but not limited to developing game cheats, network intrusion or DDoS attacks, distributing malicious programs, forging documents, fraud, money laundering, smuggling, activities involving firearms, explosives, or drugs that endanger personal safety, inducing AI to bypass safety restrictions for illegal purposes, or otherwise infringing the lawful rights of others.",
+  "3. Illegal use is the independent action of the user and is unrelated to the provider. The user bears all resulting legal consequences, financial liabilities, and third-party claims.",
+  "4. The provider assumes no direct or indirect responsibility for the user’s actions and does not participate in, assist, encourage, or condone illegal activities.",
+  "5. By using, copying, or distributing the Content, you acknowledge that you have read and accepted all terms of this disclaimer. If you do not accept them, stop using it immediately and delete all copies.",
   "",
-  "提供方有权随时修订本声明，修订版本自公布之日起生效。",
+  "The provider reserves the right to revise this disclaimer at any time. Revisions take effect upon publication.",
 ].join("\n");
